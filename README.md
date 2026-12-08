@@ -1,3 +1,5 @@
-# ISW2 - Prácticas
+# Prácticas Ingeniería de Software II (ISW2)
 
-Token de propiedad: `LEARN-CAP-0D656C92`
+Repositorio de prácticas del curso ISW2 (`oscar-javier/isw2_-practicas`).
+
+- Token de propiedad: `LEARN-CAP-0D656C92`

@@ -1,32 +1,4 @@
-name: CI - Práctica 8
-
-on:
-  push:
-    branches: ["main", "feature/practica-8"]
-  pull_request:
-    branches: ["main"]
-
-jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout del código
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Verificar archivos clave del repositorio
-        run: |
-          test -f README.md
-          grep -q "LEARN-CAP-0D656C92" README.md
-          test -f practica-7/adr-001-arquitectura.md
-          test -f practica-8/evidencia.md
-
-      - name: CI - Práctica 8
+﻿name: CI - Práctica 8
 
 on:
   push:
@@ -56,4 +28,17 @@ jobs:
 
       - name: Ejecutar pruebas unitarias (Práctica 5)
         run: |
-          npx --yes jest practica-5/sano.test.js
+          node -e "
+            const { describe, it } = require('node:test');
+            const assert = require('node:assert/strict');
+            global.describe = describe;
+            global.test = it;
+            global.it = it;
+            global.expect = (actual) => ({
+              toBe: (expected) => assert.strictEqual(actual, expected),
+              toEqual: (expected) => assert.deepStrictEqual(actual, expected),
+              toBeCloseTo: (expected, prec = 2) => assert.ok(Math.abs(actual - expected) < Math.pow(10, -prec) / 2),
+              toThrow: () => assert.throws(actual)
+            });
+            require('./practica-5/sano.test.js');
+          "

@@ -1,0 +1,31 @@
+name: CI - Práctica 8
+
+on:
+  push:
+    branches: ["main", "feature/practica-8"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verificar archivos clave del repositorio
+        run: |
+          test -f README.md
+          grep -q "LEARN-CAP-0D656C92" README.md
+          test -f practica-7/adr-001-arquitectura.md
+          test -f practica-8/evidencia.md
+
+      - name: Ejecutar pruebas unitarias (Práctica 5)
+        run: |
+          node --test practica-5/*.test.js

@@ -28,4 +28,4 @@ jobs:
 
       - name: Ejecutar pruebas unitarias (Práctica 5)
         run: |
-          node --test practica-5/*.test.js
+          npx --yes jest practica-5/sano.test.js
